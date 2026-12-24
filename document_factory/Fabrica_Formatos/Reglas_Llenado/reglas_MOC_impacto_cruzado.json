@@ -1,0 +1,51 @@
+{
+  "subtipo": "IMPACTO_CRUZADO",
+  "nombre_subtipo": "Análisis de Impacto Cruzado en Documentos Relacionados (MOC #2)",
+  "valor_exacto_cambio_propuesto": "Changes to the Management System Procedures / Cambios en los Procedimientos del Sistema de Gestión",
+  "es_impacto_cruzado": true,
+  "enfoque_normativo": "Evaluar de forma individual y con evidencia documental cada procedimiento y formato relacionado con el documento origen modificado (referencias salientes, entrantes y formatos hijos). Separar estrictamente los documentos que SÍ REQUIEREN CAMBIO (explicando exactamente qué sección, columna o cláusula debe actualizarse) de los que NO REQUIEREN CAMBIO (justificando brevemente por qué no se ven impactados). Aplicar las 8 actividades oficiales y las responsabilidades de Cambios en Procedimientos (solicitante + ADM-QMS-2/ASC + MGR-QMS/GSC) sobre los documentos que sí resultaron impactados, o documentar el cierre sin modificaciones adicionales si ningún documento relacionado resultó afectado.",
+  "entornos_rag_recomendados": ["API_ISO"],
+  "consultas_rag_obligatorias": [
+    "PAC-30 Gestión de Cambios MOC",
+    "PAC-02 Control y Distribución de Documentos y PAC-02-04 Lista Maestra de Documentos",
+    "PAC-11 Control de Registros y PAC-11-01 Lista Maestra de Registros"
+  ],
+  "checklist_prevuelo": [
+    {
+      "id": "documento_origen",
+      "requisito": "Código del documento origen que cambió (ej. PAC-12, PAC-08, PAC-31)",
+      "pregunta": "¿Cuál es el código exacto del documento origen cuyo cambio detonó este análisis de impacto cruzado?"
+    },
+    {
+      "id": "cambio_realizado",
+      "requisito": "Descripción concreta del cambio que se introdujo en el documento origen",
+      "pregunta": "¿Qué cambio específico se introdujo en el documento origen (qué requisito, paso o dato se agregó o modificó)?"
+    },
+    {
+      "id": "solicitante_iniciales",
+      "requisito": "Iniciales y puesto oficial de quien solicita el MOC #2 (ej. LEAD-ENG/JI, ADM-QMS-2/ASC, MGR-QMS/GSC) para el punto 1 de Responsabilidades",
+      "pregunta": "¿Quién solicita este MOC #2? Indica sus iniciales y siglas de puesto (ej. LEAD-ENG/JI, ADM-QMS-2/ASC):"
+    }
+  ],
+  "campos": {
+    "cambio_propuesto": "Valor fijo obligatorio y exacto: 'Changes to the Management System Procedures / Cambios en los Procedimientos del Sistema de Gestión'. No escribas nada más en este campo.",
+    "fecha_cambio": "Analiza si el usuario indicó explícitamente una fecha en su solicitud; si no la indicó, utiliza obligatoriamente la fecha oficial del día en que se genera el documento. Usa estrictamente el formato DD/MM/AAAA.",
+    "proposito_del_cambio": "Redactar en tercera persona técnica el resultado del Análisis de Impacto Cruzado derivado del cambio en el documento origen. Debe indicar explícitamente: 1) El documento origen y su cambio; 2) Qué documentos relacionados SÍ REQUIEREN CAMBIO y qué ajuste puntual necesitan; y 3) Constancia expresa de qué documentos revisados NO REQUIEREN CAMBIO.",
+    "riesgo_potencial": "Indica claramente el Riesgo Potencial (Consecuencias) con el espíritu de concientizar al lector sobre QUÉ PASARÍA SI NO SE REALIZA ESTA EVALUACIÓN Y ACTUALIZACIÓN CRUZADA (ej. contradicciones entre el procedimiento actualizado y sus formatos/registros hijos, omisión de datos obligatorios en piso de taller o evidencias inconsistentes ante auditoría externa). Sé breve, contundente y técnico.",
+    "efecto_integridad_sgc": "Indica el efecto crítico que ese Riesgo Potencial tendría en la Integridad del Sistema de Gestión de Calidad (ej. ruptura de coherencia documental del SGC, incumplimiento de control de información documentada y gestión de cambios bajo API Spec Q1 10ª Ed. e ISO 9001:2015, y hallazgos o no conformidades en auditoría externa).",
+    "actividad_a_realizar": "Basándote en el flujo oficial de Cambios en Procedimientos del SGC, redacta obligatoriamente la lista numerada de 8 actividades aplicada específicamente a los documentos que resultaron SÍ REQUIEREN CAMBIO en el análisis cruzado (si ningún documento resultó afectado, conserva la estructura indicando 'N/A — sin documentos adicionales impactados' en los puntos de modificación y actualización de listas):\n1) Acordar la redacción de las modificaciones para los documentos impactados identificados en el análisis cruzado\n2) Confirmar el dictamen de impacto sobre los documentos relacionados revisados (registrando los que sí cambian y los que no requieren modificación)\n3) Modificar únicamente los documentos impactados, de acuerdo a lo señalado en \"Propósito del Cambio\"\n4) Actualizar la Matriz de Conformidad API Q1 10th en la bóveda de API QR (de aplicar a los documentos modificados)\n5) Recabar la aprobación del personal, de la modificación de los documentos impactados, en este formato (al calce)\n6) Reemplazar en la carpeta de la red los archivos modificados para uso\n7) Actualizar PAC-02-04 Lista Maestra de Documentos, con la información de las modificaciones realizadas\n8) Actualizar PAC-11-01 Lista Maestra de Registros, con la información del control como registro (de aplicar)",
+    "recursos_necesarios": "Indica los recursos físicos, humanos o documentales concretos necesarios para ejecutar las 8 actividades sobre los documentos impactados (ej. horas-hombre del solicitante, ADM-QMS-2/ASC e MGR-QMS/GSC; acceso a intranet/carpeta de red, bóveda API QR, Lista Maestra PAC-02-04, PAC-11-01 y archivos editables de los documentos impactados).",
+    "responsabilidades_autoridades": "Redacta obligatoriamente con los encabezados 'Responsabilidades' y 'Autoridades' siguiendo exactamente la estructura oficial de Cambios en Procedimientos (en el punto 1 coloca las iniciales y siglas de puesto de quien solicita el MOC #2; si no las proporcionó, usa las del responsable del documento origen o '[INICIALES/PUESTO SOLICITANTE]' dejando advertencia):\nResponsabilidades\n1) <INICIALES/PUESTO DEL SOLICITANTE>, establecer la declaración del análisis de impacto cruzado y modificaciones requeridas\n2) ADM-QMS-2/ASC, revisar los documentos afectados por el cambio\n3) ADM-QMS-2/ASC, modificar los documentos impactados\n4) ADM-QMS-2/ASC, modificar la Matriz de Conformidad API Q1 10th en la bóveda de API QR\n5) ADM-QMS-2/ASC, recabar las firmas al calce\n6) ADM-QMS-2/ASC, reemplazar en la intranet los archivos modificados para uso\n7) ADM-QMS-2/ASC, actualizar PAC-02-04 Lista Maestra de Documentos\n8) ADM-QMS-2/ASC, actualizar PAC-11-01 Lista Maestra de Registros (de aplicar)\nAutoridades\n1) MGR-QMS/GSC, aprobar los documentos modificados y el dictamen de impacto",
+    "aprobacion_del_cambio": "DEJAR VACÍO (cadena vacía ''). Espacio reservado exclusivamente para firma manual de aprobación posterior.",
+    "fecha_actividad": "DEJAR VACÍO (cadena vacía ''). Espacio reservado exclusivamente para registrar manualmente la fecha real de cierre de la actividad."
+  },
+  "ejemplo_dorado": {
+    "cambio_propuesto": "Changes to the Management System Procedures / Cambios en los Procedimientos del Sistema de Gestión",
+    "proposito_del_cambio": "Evaluar el impacto cruzado derivado de la actualización del procedimiento PAC-12 (notificación al cliente ante producto no conforme post-entrega) sobre los 4 documentos relacionados en el SGC. Resultado del análisis: SÍ REQUIERE CAMBIO el formato PAC-12-01 (agregar campo de evidencia y fecha de notificación formal al cliente); NO REQUIEREN CAMBIO PAC-10, PAC-10-01 ni PAC-15 al mantener su alcance general vigente sin contradicción con PAC-12.",
+    "riesgo_potencial": "De no ejecutarse este análisis y actualización cruzada, el formato operativo PAC-12-01 quedaría desfasado respecto a la nueva obligación de PAC-12, impidiendo registrar la evidencia de notificación al cliente y generando contradicciones documentales en auditoría externa.",
+    "efecto_integridad_sgc": "Pérdida de coherencia entre procedimientos y registros del SGC, incumplimiento de control documental (PAC-02) y riesgo de hallazgo repetido en auditorías de certificación API Spec Q1 (10ª Ed.) e ISO 9001:2015.",
+    "actividad_a_realizar": "1) Acordar la redacción y ajuste del campo de notificación al cliente en PAC-12-01\n2) Confirmar el dictamen de impacto sobre los documentos relacionados revisados (PAC-12-01 sí cambia; PAC-10, PAC-10-01 y PAC-15 no requieren modificación)\n3) Modificar únicamente el documento impactado (PAC-12-01), de acuerdo a lo señalado en \"Propósito del Cambio\"\n4) Actualizar la Matriz de Conformidad API Q1 10th en la bóveda de API QR (de aplicar)\n5) Recabar la aprobación del personal, de la modificación del documento, en este formato (al calce)\n6) Reemplazar en la carpeta de la red el archivo modificado de PAC-12-01 para uso\n7) Actualizar PAC-02-04 Lista Maestra de Documentos, con la información de la modificación de PAC-12-01\n8) Actualizar PAC-11-01 Lista Maestra de Registros, con la información del control como registro (de aplicar)",
+    "recursos_necesarios": "Horas-hombre del solicitante (LEAD-ENG/JI), ADM-QMS-2/ASC e MGR-QMS/GSC; acceso a intranet/carpeta de red, bóveda API QR, archivo editable de PAC-12-01 y Listas Maestras PAC-02-04 y PAC-11-01.",
+    "responsabilidades_autoridades": "Responsabilidades\n1) LEAD-ENG/JI, establecer la declaración del análisis de impacto cruzado y modificaciones requeridas\n2) ADM-QMS-2/ASC, revisar los documentos afectados por el cambio\n3) ADM-QMS-2/ASC, modificar los documentos impactados\n4) ADM-QMS-2/ASC, modificar la Matriz de Conformidad API Q1 10th en la bóveda de API QR\n5) ADM-QMS-2/ASC, recabar las firmas al calce\n6) ADM-QMS-2/ASC, reemplazar en la intranet los archivos modificados para uso\n7) ADM-QMS-2/ASC, actualizar PAC-02-04 Lista Maestra de Documentos\n8) ADM-QMS-2/ASC, actualizar PAC-11-01 Lista Maestra de Registros (de aplicar)\nAutoridades\n1) MGR-QMS/GSC, aprobar los documentos modificados y el dictamen de impacto"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "subtipo": "PROCEDIMIENTOS",
+  "nombre_subtipo": "Cambios en Procedimientos del Sistema de Gestión",
+  "valor_exacto_cambio_propuesto": "Changes to the Management System Procedures / Cambios en los Procedimientos del Sistema de Gestión",
+  "enfoque_normativo": "Aplicar el flujo oficial de control documental de Apex Industrial Manufacturing para modificaciones de procedimientos/formatos del SGC: concientizar en Riesgo Potencial sobre las consecuencias de NO implementar el cambio, detallar las 8 actividades oficiales de control documental (incluyendo Matriz de Conformidad API Q1 10th en bóveda API QR, intranet, PAC-02-04 y PAC-11-01) y asignar exactamente las 8 responsabilidades (solicitante en punto 1, ADM-QMS-2/ASC en puntos 2 a 8) más la autoridad de aprobación (MGR-QMS/GSC).",
+  "entornos_rag_recomendados": ["API_ISO"],
+  "consultas_rag_obligatorias": [
+    "PAC-30 Gestión de Cambios MOC",
+    "PAC-02 Control y Distribución de Documentos y PAC-02-04 Lista Maestra de Documentos",
+    "PAC-11 Control de Registros y PAC-11-01 Lista Maestra de Registros"
+  ],
+  "checklist_prevuelo": [
+    {
+      "id": "documento_y_version",
+      "requisito": "Código exacto del procedimiento o formato afectado y versión actual/destino (ej. PAC-12 de Rev. 5 a Rev. 6)",
+      "pregunta": "¿Cuál es el código exacto del documento o formato a modificar y de qué versión a cuál pasa?"
+    },
+    {
+      "id": "contenido_cambio",
+      "requisito": "Descripción técnica exacta de lo que se agrega, corrige o elimina en el documento",
+      "pregunta": "¿Qué cambio específico se realizará en el documento y cuál es su justificación técnica o normativa?"
+    },
+    {
+      "id": "solicitante_iniciales",
+      "requisito": "Iniciales y puesto oficial de quien solicita el MOC (ej. LEAD-ENG/JI, MGR-PRD/GP, ADM-QMS-1/ASC) para el punto 1 de Responsabilidades",
+      "pregunta": "¿Quién solicita este MOC? Indica sus iniciales y siglas de puesto (ej. LEAD-ENG/JI, ADM-QMS-1/ASC):"
+    },
+    {
+      "id": "aplica_registro",
+      "requisito": "Indicar si el cambio crea o modifica un registro controlado que deba actualizar PAC-11-01 Lista Maestra de Registros",
+      "pregunta": "¿Este cambio modifica o genera un formato/registro controlado que requiera actualizar PAC-11-01 Lista Maestra de Registros?"
+    }
+  ],
+  "campos": {
+    "cambio_propuesto": "Valor fijo obligatorio y exacto: 'Changes to the Management System Procedures / Cambios en los Procedimientos del Sistema de Gestión'. No escribas nada más en este campo.",
+    "fecha_cambio": "Analiza si el usuario indicó explícitamente una fecha en su solicitud; si no la indicó, utiliza obligatoriamente la fecha oficial del día en que se genera el documento. Usa estrictamente el formato DD/MM/AAAA.",
+    "proposito_del_cambio": "Describe el propósito que tiene el Cambio Propuesto. Sé lo más explícito y técnico posible, en tercera persona con tono de ingeniería, explicando la mejora, necesidad operativa o corrección normativa, citando el código oficial y transición de versión del documento afectado.",
+    "riesgo_potencial": "Analiza la petición y el contexto del RAG. Indica claramente el Riesgo Potencial (Consecuencias) con el espíritu de concientizar al lector sobre QUÉ PASARÍA SI NO SE REALIZA EL CAMBIO (ej. omisión de notificaciones obligatorias, fallas de control, incumplimiento operativo, rechazo de producto o pérdida de evidencia). Sé breve, contundente y técnico.",
+    "efecto_integridad_sgc": "Indica el efecto crítico que ese Riesgo Potencial tendría en la Integridad del Sistema de Gestión de Calidad (ej. pérdida de trazabilidad, incumplimiento de cláusulas de API Spec Q1, ISO 9001 o ASME Secc. VIII, o no conformidad en auditoría de certificación).",
+    "actividad_a_realizar": "Redacta obligatoriamente la lista numerada de 8 actividades en este orden exacto (conservando saltos de línea y adaptando únicamente el punto 1 al objetivo del cambio si aplica):\n1) Acordar la redacción de la modificación para cumplir el objetivo del cambio\n2) Revisar a qué otros documentos les afecta lo señalado en \"Propósito del Cambio\"\n3) Modificar el documento, de acuerdo a lo señalado en \"Propósito del Cambio\"\n4) Actualizar la Matriz de Conformidad API Q1 10th en la bóveda de API QR\n5) Recabar la aprobación del personal, de la modificación del documento, en este formato (al calce)\n6) Reemplazar en la carpeta de la red, el archivo a utilizar\n7) Actualizar PAC-02-04 Lista Maestra de Documentos, con la información de la modificación del documento\n8) Actualizar PAC-11-01 Lista Maestra de Registros, con la información del control como registro (de aplicar)",
+    "recursos_necesarios": "Indica los recursos físicos, humanos o documentales concretos necesarios para ejecutar las 8 actividades anteriores (ej. horas-hombre del solicitante y de ADM-QMS-2/ASC, acceso a intranet/carpeta de red, acceso a la bóveda de API QR, Lista Maestra PAC-02-04 y PAC-11-01).",
+    "responsabilidades_autoridades": "Redacta obligatoriamente con los encabezados 'Responsabilidades' y 'Autoridades' siguiendo exactamente esta estructura numerada (en el punto 1 coloca las iniciales y siglas de puesto de quien solicita el MOC proporcionadas por el usuario; si el usuario no las proporcionó, usa las siglas del puesto responsable del procedimiento según el Inventario Maestro o '[INICIALES/PUESTO SOLICITANTE]' dejando advertencia):\nResponsabilidades\n1) <INICIALES/PUESTO DEL SOLICITANTE>, establecer la declaración de la modificación del documento\n2) ADM-QMS-2/ASC, revisar los documentos afectados por el cambio\n3) ADM-QMS-2/ASC, modificar el documento\n4) ADM-QMS-2/ASC, modificar la Matriz de Conformidad API Q1 10th en la bóveda de API QR\n5) ADM-QMS-2/ASC, recabar las firmas al calce\n6) ADM-QMS-2/ASC, reemplazar en la intranet el archivo para uso\n7) ADM-QMS-2/ASC, actualizar PAC-02-04 Lista Maestra de Documentos\n8) ADM-QMS-2/ASC, actualizar PAC-11-01 Lista Maestra de Registros (de aplicar)\nAutoridades\n1) MGR-QMS/GSC, aprobar el documento",
+    "aprobacion_del_cambio": "DEJAR VACÍO (cadena vacía ''). Espacio reservado exclusivamente para firma manual de aprobación posterior.",
+    "fecha_actividad": "DEJAR VACÍO (cadena vacía ''). Espacio reservado exclusivamente para registrar manualmente la fecha real de cierre de la actividad."
+  },
+  "ejemplo_dorado": {
+    "cambio_propuesto": "Changes to the Management System Procedures / Cambios en los Procedimientos del Sistema de Gestión",
+    "proposito_del_cambio": "Actualizar el procedimiento PAC-12 de su revisión vigente a la siguiente revisión para establecer formalmente la obligación de notificar al cliente cuando se detecte un producto no conforme después de haber sido entregado, asegurando cumplimiento con API Spec Q1 e ISO 9001:2015.",
+    "riesgo_potencial": "De no implementarse este cambio, el personal podría omitir la notificación formal y oportuna al cliente ante un producto no conforme detectado post-entrega, permitiendo el uso en campo de piezas con desviaciones y generando reclamos críticos o riesgos de seguridad operativa.",
+    "efecto_integridad_sgc": "Incumplimiento directo de los requisitos de control de producto no conforme post-entrega bajo API Spec Q1 e ISO 9001, pérdida de trazabilidad ante el cliente y generación de una no conformidad mayor en auditoría externa.",
+    "actividad_a_realizar": "1) Acordar la redacción de la cláusula de notificación post-entrega al cliente\n2) Revisar a qué otros documentos les afecta lo señalado en \"Propósito del Cambio\"\n3) Modificar el documento, de acuerdo a lo señalado en \"Propósito del Cambio\"\n4) Actualizar la Matriz de Conformidad API Q1 10th en la bóveda de API QR\n5) Recabar la aprobación del personal, de la modificación del documento, en este formato (al calce)\n6) Reemplazar en la carpeta de la red, el archivo a utilizar\n7) Actualizar PAC-02-04 Lista Maestra de Documentos, con la información de la modificación del documento\n8) Actualizar PAC-11-01 Lista Maestra de Registros, con la información del control como registro (de aplicar)",
+    "recursos_necesarios": "Horas-hombre del solicitante del cambio, del Administrador del Sistema de Calidad (ADM-QMS-2/ASC) y de Gerencia de Calidad (MGR-QMS/GSC); acceso a la carpeta de red/intranet, acceso a la bóveda de API QR y formatos vigentes PAC-02-04 y PAC-11-01.",
+    "responsabilidades_autoridades": "Responsabilidades\n1) LEAD-ENG/JI, establecer la declaración de la modificación del documento\n2) ADM-QMS-2/ASC, revisar los documentos afectados por el cambio\n3) ADM-QMS-2/ASC, modificar el documento\n4) ADM-QMS-2/ASC, modificar la Matriz de Conformidad API Q1 10th en la bóveda de API QR\n5) ADM-QMS-2/ASC, recabar las firmas al calce\n6) ADM-QMS-2/ASC, reemplazar en la intranet el archivo para uso\n7) ADM-QMS-2/ASC, actualizar PAC-02-04 Lista Maestra de Documentos\n8) ADM-QMS-2/ASC, actualizar PAC-11-01 Lista Maestra de Registros (de aplicar)\nAutoridades\n1) MGR-QMS/GSC, aprobar el documento"
+  }
+}

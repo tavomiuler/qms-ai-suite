@@ -1,0 +1,63 @@
+{
+  "version_catalogo": "1.1",
+  "descripcion": "Catálogo maestro de formatos automatizados en la Fábrica de Documentos SGC - Apex Industrial Manufacturing. Soporta subtipos especializados (Playbooks) por causa raíz apuntando a una sola plantilla maestra.",
+  "formatos": [
+    {
+      "tipo_formato": "MOC",
+      "codigo_formato": "PAC-30-01",
+      "nombre_oficial": "Potential Risks Associated with the Change / Riesgo Potencial Asociado con el Cambio",
+      "procedimiento_padre": "PAC-30",
+      "plantilla": "plantilla_MOC.xlsx",
+      "reglas": "reglas_MOC.json",
+      "palabras_clave": [
+        "MOC",
+        "Manejo del Cambio",
+        "Gestión del Cambio",
+        "PAC-30-01",
+        "PAC-30",
+        "Riesgo Potencial Asociado con el Cambio",
+        "cambio en procedimiento",
+        "cambio de proveedor",
+        "cambio de personal",
+        "cambio en estructura organizacional"
+      ],
+      "campos_manuales_vacios": [
+        "aprobacion_del_cambio",
+        "fecha_actividad"
+      ],
+      "subtipos": {
+        "PROCEDIMIENTOS": {
+          "etiqueta": "Cambios en Procedimientos del SGC",
+          "valor_columna_base": "Changes to the Management System Procedures / Cambios en los Procedimientos del Sistema de Gestión",
+          "reglas": "reglas_MOC_procedimientos.json",
+          "entornos_rag": ["API_ISO"]
+        },
+        "IMPACTO_CRUZADO": {
+          "etiqueta": "Análisis de Impacto Cruzado (MOC #2 Auditoría)",
+          "valor_columna_base": "Changes to the Management System Procedures / Cambios en los Procedimientos del Sistema de Gestión",
+          "reglas": "reglas_MOC_impacto_cruzado.json",
+          "entornos_rag": ["API_ISO"]
+        },
+        "PROVEEDORES": {
+          "etiqueta": "Cambios en Proveedores Críticos",
+          "valor_columna_base": "Changes in Critica! Suppliers / Cambios en Proveedores Críticos",
+          "reglas": "reglas_MOC_proveedores.json",
+          "entornos_rag": ["API_ISO", "ASME"]
+        },
+        "PERSONAL": {
+          "etiqueta": "Cambios en Personal Clave o Esencial",
+          "valor_columna_base": "Changes in Key or Essential Personnel / Cambios en el Personal Clave ó Esencial",
+          "reglas": "reglas_MOC_personal.json",
+          "entornos_rag": ["API_ISO", "ASME"]
+        },
+        "ESTRUCTURA": {
+          "etiqueta": "Cambios en Estructura Organizacional",
+          "valor_columna_base": "Changes in the Organizational Structure / Cambios en la Estructura Organizacional",
+          "reglas": "reglas_MOC_estructura.json",
+          "entornos_rag": ["API_ISO"]
+        }
+      },
+      "activo": true
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8"/>
+<meta name="google" content="notranslate"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background: transparent;
+    color: #001c37;
+  }
+  .ms {
+    font-family: 'Material Symbols Outlined';
+    font-size: 16px;
+    line-height: 1;
+    vertical-align: middle;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,30,64,0.06);
+  }
+  .excel-topbar {
+    background: #0f4c3a;
+    color: #ffffff;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #0b3b2d;
+  }
+  .excel-badge-x {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: #107c41;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    flex-shrink: 0;
+  }
+  .toolbar-btn {
+    background: rgba(255,255,255,0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.15s;
+  }
+  .toolbar-btn:hover {
+    background: rgba(255,255,255,0.24);
+  }
+  .fx-bar {
+    background: #f3f4f6;
+    border-bottom: 1px solid #d1d5db;
+    padding: 5px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .fx-coord {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: 'Consolas', monospace;
+    font-weight: 700;
+    color: #003366;
+    min-width: 52px;
+    text-align: center;
+  }
+  .fx-label {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    color: #64748b;
+    padding: 0 2px;
+  }
+  .fx-input {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 3px 10px;
+    flex: 1;
+    font-family: 'Consolas', monospace;
+    font-size: 11.5px;
+    color: #1e293b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sheet-viewport {
+    background: #e5e7eb;
+    padding: 10px;
+    overflow: auto;
+    max-height: 430px;
+    transition: max-height 0.2s ease;
+  }
+  .sheet-viewport.expanded {
+    max-height: 520px;
+  }
+  .sheet-paper {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    min-width: 780px;
+    transform-origin: top left;
+    transition: transform 0.15s ease;
+  }
+  table.xl-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    color: #1e293b;
+  }
+  table.xl-grid th.col-hdr {
+    background: #f1f5f9;
+    color: #475569;
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid #cbd5e1;
+    padding: 4px 6px;
+    text-align: center;
+    user-select: none;
+  }
+  table.xl-grid td.row-num {
+    background: #f1f5f9;
+    color: #64748b;
+    font-family: 'Consolas', monospace;
+    font-size: 10px;
+    text-align: center;
+    width: 34px;
+    border: 1px solid #cbd5e1;
+    padding: 4px 2px;
+    user-select: none;
+  }
+  table.xl-grid td.cell-data {
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+    vertical-align: top;
+    cursor: cell;
+    line-height: 1.42;
+  }
+  table.xl-grid.no-grid td.cell-data {
+    border-color: transparent;
+  }
+  table.xl-grid td.cell-selected {
+    outline: 2px solid #107c41 !important;
+    outline-offset: -2px;
+    background-color: rgba(16, 124, 65, 0.05) !important;
+  }
+  .cell-header-row {
+    background: #eff4ff;
+    font-weight: 700;
+    color: #001e40;
+    font-size: 11px;
+  }
+  .cell-injected {
+    background: #fbfdff;
+    color: #0f172a;
+  }
+  .cell-formula {
+    background: #f8fafc;
+    color: #334155;
+    font-family: 'Consolas', monospace;
+    font-size: 10.5px;
+  }
+  .sig-box {
+    height: 48px;
+    border: 1px dashed #94a3b8;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 10.5px;
+    background: #f8fafc;
+  }
+  .excel-footer {
+    background: #e2e8f0;
+    border-top: 1px solid #cbd5e1;
+    padding: 4px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+  }
+  .sheet-tab {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid transparent;
+    border-top: 2px solid transparent;
+    padding: 4px 12px;
+    border-radius: 4px 4px 0 0;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sheet-tab.active {
+    background: #ffffff;
+    color: #0f4c3a;
+    border-top-color: #107c41;
+    box-shadow: 0 -1px 3px rgba(0,0,0,0.05);
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="excel-topbar">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+      <div class="excel-badge-x">X</div>
+      <div style="min-width:0;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:13.5px;">{{NOMBRE_ARCHIVO}}</span>
+          <span style="background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:600;">Solo Lectura / Vista Previa</span>
+        </div>
+        <div style="font-size:11px;color:#a7f3d0;margin-top:1px;">
+          Libro de Trabajo Válido SGC · {{NUM_HOJAS}} Hoja(s) OpenXML · Generado por Agente Capturista
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button class="toolbar-btn" onclick="cycleZoom()" type="button" title="Cambiar escala de zoom">
+        <span class="ms">zoom_in</span><span id="zoom-lbl">100%</span>
+      </button>
+      <button class="toolbar-btn" onclick="toggleGrid()" type="button" title="Mostrar u ocultar líneas de división">
+        <span class="ms">grid_on</span><span>Cuadrícula</span>
+      </button>
+      <button class="toolbar-btn" onclick="window.print()" type="button" title="Imprimir hoja previa">
+        <span class="ms">print</span>
+      </button>
+      <button class="toolbar-btn" onclick="toggleExpand()" type="button" title="Ampliar altura de visualización">
+        <span class="ms">unfold_more</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="fx-bar">
+    <span class="fx-coord" id="fx-coord">{{FX_COORD_INI}}</span>
+    <span class="fx-label">fx</span>
+    <div class="fx-input" id="fx-val">{{FX_VAL_INI}}</div>
+  </div>
+
+  <div class="sheet-viewport" id="viewport">
+    <div class="sheet-paper" id="paper">
+      <!-- PESTAÑA 1: VISTA EJECUTIVA STITCH -->
+      {{HTML_TABLA_EXEC}}
+
+      <!-- PESTAÑA 2: CUADRÍCULA OPENXML REAL LEÍDA CON OPENPYXL -->
+      {{HTML_TABLA_REAL}}
+
+      <!-- PESTAÑA 3 (OPCIONAL): ANEXO_IMPACTO_CRUZADO PARA MOC #2 -->
+      {{HTML_TABLA_ANEXO}}
+    </div>
+  </div>
+
+  <div class="excel-footer">
+    <div style="display:flex;align-items:center;gap:4px;">
+      <button class="sheet-tab active" id="btn-tab-exec" onclick="switchSheet('exec')" type="button">
+        <span class="ms" style="font-size:14px;color:#107c41;">table_chart</span>
+        <span>{{COD_FMT_ESC}} (Vista Ejecutiva SGC)</span>
+      </button>
+      <button class="sheet-tab" id="btn-tab-raw" onclick="switchSheet('raw')" type="button">
+        <span class="ms" style="font-size:14px;color:#64748b;">grid_view</span>
+        <span>Hoja OpenXML Real ({{NOMBRE_HOJA}})</span>
+      </button>
+      {{HTML_BTN_ANEXO}}
+    </div>
+    <div style="font-family:monospace;font-size:10.5px;color:#475569;display:flex;gap:12px;">
+      <span>Celdas activas: {{TOTAL_CELDAS_CON_VALOR}}</span>
+      <span>Formato: XLSX Office Open XML</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const zooms = [1.0, 0.9, 1.08];
+  let zIdx = 0;
+
+  function selCell(td) {
+    document.querySelectorAll('td.cell-selected').forEach(el => el.classList.remove('cell-selected'));
+    td.classList.add('cell-selected');
+    document.getElementById('fx-coord').textContent = td.getAttribute('data-coord') || 'A1';
+    document.getElementById('fx-val').textContent = td.getAttribute('data-fx') || td.innerText || '';
+  }
+
+  function switchSheet(mode) {
+    const panels = {
+      exec: [document.getElementById('tab-exec'), document.getElementById('btn-tab-exec')],
+      raw: [document.getElementById('tab-raw'), document.getElementById('btn-tab-raw')],
+      anexo: [document.getElementById('tab-anexo'), document.getElementById('btn-tab-anexo')]
+    };
+    Object.keys(panels).forEach(k => {
+      const [tbl, btn] = panels[k];
+      if (tbl) tbl.style.display = (k === mode) ? 'table' : 'none';
+      if (btn) btn.classList.toggle('active', k === mode);
+    });
+  }
+
+  function cycleZoom() {
+    zIdx = (zIdx + 1) % zooms.length;
+    const z = zooms[zIdx];
+    const paper = document.getElementById('paper');
+    paper.style.transform = 'scale(' + z + ')';
+    document.getElementById('zoom-lbl').textContent = Math.round(z * 100) + '%';
+  }
+
+  function toggleGrid() {
+    ['tab-exec', 'tab-raw', 'tab-anexo'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('no-grid');
+    });
+  }
+
+  function toggleExpand() {
+    document.getElementById('viewport').classList.toggle('expanded');
+  }
+</script>
+</body>
+</html>

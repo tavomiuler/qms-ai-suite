@@ -1,0 +1,37 @@
+{
+  "subtipo": "ESTRUCTURA",
+  "nombre_subtipo": "Cambios en la Estructura Organizacional",
+  "valor_exacto_cambio_propuesto": "Changes in the Organizational Structure / Cambios en la Estructura Organizacional",
+  "bloqueo_gobernanza": true,
+  "gobernanza": {
+    "titulo": "Análisis Reservado a Gerencia y Dirección General",
+    "subtitulo": "Escalamiento Obligatorio · Gobernanza del Sistema de Gestión de Calidad",
+    "mensaje": "Los cambios en la Estructura Organizacional tienen un impacto estratégico y normativo crítico sobre líneas de reporte, independencia del área de Calidad, organigrama oficial y facultades de autoridad. Esta herramienta está diseñada para uso operativo y, por política de control del SGC, este MOC debe ser evaluado y elaborado directamente por personal humano de Gerencia / Dirección.",
+    "responsables_escalamiento": [
+      "DIR-GEN/GG — Gerencia General",
+      "MGR-QMS/GSC — Gerencia del Sistema de Calidad",
+      "Dirección / Representante de la Dirección"
+    ],
+    "normas_referencia": "API Spec Q1 (10ª Ed.) § 4.1.2 · ISO 9001:2015 § 5.3 · PAC-30 · MSC-ASME-03"
+  },
+  "enfoque_normativo": "BLOQUEADO PARA GENERACIÓN OPERATIVA AUTOMATIZADA. Requiere evaluación humana directa de Dirección y Gerencia (DIR-GEN/GG e MGR-QMS/GSC) conforme a API Spec Q1 (10ª Ed.) e ISO 9001:2015 § 5.3.",
+  "entornos_rag_recomendados": ["API_ISO"],
+  "consultas_rag_obligatorias": [
+    "PAC-30 Gestión de Cambios MOC",
+    "MSC-ASME-03 Organization Chart organigrama responsabilidades y autoridades"
+  ],
+  "checklist_prevuelo": [],
+  "campos": {
+    "cambio_propuesto": "Valor fijo: 'Changes in the Organizational Structure / Cambios en la Estructura Organizacional'. Elaboración exclusiva de Gerencia / Dirección.",
+    "fecha_cambio": "Fecha oficial DD/MM/AAAA definida por Gerencia / Dirección.",
+    "proposito_del_cambio": "Elaboración manual obligatoria por Gerencia General / Gerencia de Calidad.",
+    "riesgo_potencial": "Evaluación estratégica de riesgos organizacionales reservada a Dirección.",
+    "efecto_integridad_sgc": "Evaluación de impacto en gobernanza e independencia de Calidad reservada a Dirección.",
+    "actividad_a_realizar": "Plan de reestructuración y actualización de Organigrama / Manual de Calidad definido por Dirección.",
+    "recursos_necesarios": "Definidos directamente por Dirección y Gerencia.",
+    "responsabilidades_autoridades": "Asignación formal de autoridades definida por DIR-GEN/GG e MGR-QMS/GSC.",
+    "aprobacion_del_cambio": "DEJAR VACÍO (cadena vacía ''). Espacio reservado exclusivamente para firma manual de aprobación posterior.",
+    "fecha_actividad": "DEJAR VACÍO (cadena vacía ''). Espacio reservado exclusivamente para registrar manualmente la fecha real de cierre de la actividad."
+  },
+  "ejemplo_dorado": {}
+}

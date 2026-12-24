@@ -1,0 +1,32 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Vector DBs, SQLite & generated runtime outputs
+bd_vectorial/
+bd_vectorial_pre_rebuild/
+*.db
+*.sqlite
+*.sqlite3
+document_factory/Fabrica_Formatos/Documentos_Generados/
+document_factory/Fabrica_Formatos/Bitacoras_Auditoria/
+assistant_rag/normas/
+assistant_rag/procedimientos/
+assistant_rag/documentos_vivos/
+assistant_rag/historico_obsoletos/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+venv/
+.venv/
+env/
+
+# OS & logs
+*.log
+.DS_Store
+Thumbs.db

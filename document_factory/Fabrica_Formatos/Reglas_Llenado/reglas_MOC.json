@@ -1,0 +1,12 @@
+{
+  "cambio_propuesto": "Lee la petición del usuario y clasifica el tipo de cambio. Tienes ESTRICTAMENTE PROHIBIDO inventar o modificar el texto. Debes devolver ÚNICAMENTE una de estas 4 opciones exactas (copia y pega la que corresponda según la petición): 'Changes to the Management System Procedures / Cambios en los Procedimientos del Sistema de Gestión' O 'Changes in Critica! Suppliers / Cambios en Proveedores Críticos' O 'Changes in Key or Essential Personnel / Cambios en el Personal Clave ó Esencial' O 'Changes in the Organizational Structure / Cambios en la Estructura Organizacional'. No escribas nada más en este campo.",
+  "fecha_cambio": "Anota la fecha en la que este Cambio Propuesto se somete a la aprobación del Sistema de Gestión. Usa estrictamente el formato DD/MM/AAAA.",
+  "proposito_del_cambio": "Describe el propósito que tiene el Cambio Propuesto. Sé lo más explícito y técnico posible. Usa un tono de ingeniería, en tercera persona, explicando la mejora, necesidad operativa o corrección normativa.",
+  "riesgo_potencial": "Analiza la petición y el contexto del RAG. Indica claramente el Riesgo Potencial (Consecuencias) que se identifica en el Cambio Propuesto (ej. fallas mecánicas, descalibración, rechazo de material). Sé breve pero técnico.",
+  "efecto_integridad_sgc": "Indica el efecto crítico que este Riesgo Potencial tendría en la Integridad del Sistema de Gestión de Calidad (ej. pérdida de trazabilidad, incumplimiento de ASME Sec VIII, no conformidad en auditoría).",
+  "actividad_a_realizar": "Redacta la Actividad a Realizar para mitigar o reducir el efecto del Riesgo Potencial. Debe ser una acción concreta, medible y basada en las normas de Apex Industrial (ej. 'Recalificar WPS', 'Auditar nuevo proveedor').",
+  "recursos_necesarios": "Indica los recursos físicos, humanos o documentales necesarios a ser utilizados en la Actividad a Realizar (ej. 'Bloques patrón calibrados', 'Horas hombre de Ingeniería', 'Inspector nivel II').",
+  "responsabilidades_autoridades": "Basado en la Lista Maestra o organigrama (extraído por el RAG), indica el Puesto o Autoridad que se encarga de ejecutar y supervisar la Actividad a Realizar (ej. 'Gerente de Calidad / Inspector Dimensional').",
+  "aprobacion_del_cambio": "DEJAR VACÍO (cadena vacía ''). Espacio reservado exclusivamente para firma manual de aprobación posterior.",
+  "fecha_actividad": "DEJAR VACÍO (cadena vacía ''). Espacio reservado exclusivamente para registrar manualmente la fecha real de cierre de la actividad."
+}

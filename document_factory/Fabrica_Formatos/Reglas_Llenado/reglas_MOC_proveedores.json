@@ -1,0 +1,55 @@
+{
+  "subtipo": "PROVEEDORES",
+  "nombre_subtipo": "Cambios en Proveedores Críticos",
+  "valor_exacto_cambio_propuesto": "Changes in Critica! Suppliers / Cambios en Proveedores Críticos",
+  "enfoque_normativo": "Evaluar el cambio de proveedor crítico con un enfoque estricto orientado al PRODUCTO y al impacto sobre su conformidad y especificaciones técnicas (API Spec Q1 § 5.6.1, ISO 9001 § 8.4 y ASME Sec. VIII/IX cuando aplique). En Riesgo Potencial concientizar sobre las consecuencias de NO implementar el cambio. Aplicar las 7 actividades oficiales (incluyendo calificación inicial bajo PCO-01, verificación de listas cerradas de proyectos/clientes, lead time/stock de seguridad y actualización documental) y asignar responsabilidades oficiales (solicitante, LEAD-ENG/JI, SPEC-PUR/AJICC, ADM-QMS-2/ASC) y autoridad de aprobación (MGR-QMS/GSC).",
+  "entornos_rag_recomendados": ["API_ISO", "ASME"],
+  "consultas_rag_obligatorias": [
+    "PAC-30 Gestión de Cambios MOC",
+    "PCO-01 Evaluación inicial de compras críticas y proveedores",
+    "PIN-01 Inspección de recepción de materia prima y especificaciones técnicas"
+  ],
+  "checklist_prevuelo": [
+    {
+      "id": "material_y_producto",
+      "requisito": "Material, consumible o servicio crítico que suministra el proveedor y a qué producto o especificación técnica impacta",
+      "pregunta": "¿Qué material, consumible o servicio crítico suministra el proveedor y a qué producto o norma (API/ASME/ISO) impacta?"
+    },
+    {
+      "id": "motivo_y_transicion",
+      "requisito": "Motivo técnico/operativo del cambio de proveedor y condiciones de entrega (lead time o riesgo de desabasto)",
+      "pregunta": "¿Cuál es el motivo del cambio de proveedor y qué impacto tiene en tiempos de entrega (lead time) o stock de seguridad?"
+    },
+    {
+      "id": "lista_cerrada_proyectos",
+      "requisito": "Si existe algún proyecto o cliente activo con lista cerrada de marcas o proveedores permitidos",
+      "pregunta": "¿Algún proyecto o cliente activo exige una lista cerrada de marcas o proveedores permitidos para este insumo?"
+    },
+    {
+      "id": "solicitante_iniciales",
+      "requisito": "Iniciales y puesto oficial de quien solicita el MOC (ej. LEAD-ENG/JI, SPEC-PUR/AJICC, LEAD-QC/JICC) para el punto 1 de Responsabilidades",
+      "pregunta": "¿Quién solicita este MOC? Indica sus iniciales y siglas de puesto (ej. LEAD-ENG/JI, SPEC-PUR/AJICC):"
+    }
+  ],
+  "campos": {
+    "cambio_propuesto": "Valor fijo obligatorio y exacto: 'Changes in Critica! Suppliers / Cambios en Proveedores Críticos'. No escribas nada más en este campo ni modifiques el signo de exclamación.",
+    "fecha_cambio": "Analiza si el usuario indicó explícitamente una fecha en su solicitud; si no la indicó, utiliza obligatoriamente la fecha oficial del día en que se genera el documento. Usa estrictamente el formato DD/MM/AAAA.",
+    "proposito_del_cambio": "Describe el propósito que tiene el Cambio Propuesto. Sé lo más explícito y técnico posible en tercera persona con tono de ingeniería, explicando la mejora, necesidad operativa o corrección normativa. Al tratarse de un proveedor crítico, adopta un enfoque directo al PRODUCTO y explica claramente el impacto técnico sobre la conformidad y desempeño del producto fabricado.",
+    "riesgo_potencial": "Analiza la petición y el contexto del RAG. Indica claramente el Riesgo Potencial (Consecuencias) con el espíritu de concientizar al lector sobre QUÉ PASARÍA SI NO SE REALIZA EL CAMBIO (ej. desabasto de material crítico, fallas mecánicas, rechazo de producto, incumplimiento de especificaciones del cliente o paros en fabricación). Sé breve, contundente y técnico.",
+    "efecto_integridad_sgc": "Indica el efecto crítico que ese Riesgo Potencial tendría en la Integridad del Sistema de Gestión de Calidad (ej. pérdida de trazabilidad de materiales, incumplimiento de API Spec Q1 § 5.6.1 o ASME Secc. VIII/IX, producto no conforme o no conformidad en auditoría).",
+    "actividad_a_realizar": "Redacta obligatoriamente la lista numerada de 7 actividades en este orden exacto (conservando saltos de línea):\n1) Verificar que el material suministrado cumpla con las necesidades y especificaciones técnicas del producto\n2) Calificación del proveedor: aplicar la evaluación inicial de compras críticas según PCO-01\n3) Confirmar si algún proyecto activo tiene una lista cerrada de marcas o proveedores de consumibles permitidos\n4) Analizar tiempos de entrega (lead time), stock de seguridad y riesgo de desabasto durante la transición\n5) Actualización documental según sea necesario\n6) Reemplazar en la carpeta de la red el archivo a utilizar\n7) Aprobación del nuevo proveedor",
+    "recursos_necesarios": "Indica los recursos físicos, humanos o documentales concretos necesarios para ejecutar las 7 actividades anteriores (ej. horas-hombre del solicitante, LEAD-ENG/JI, SPEC-PUR/AJICC, ADM-QMS-2/ASC e MGR-QMS/GSC; fichas técnicas/certificados MTR del material, formato de evaluación PCO-01, listas de proveedores permitidos por proyecto y acceso a la carpeta de red).",
+    "responsabilidades_autoridades": "Redacta obligatoriamente con los encabezados 'Responsabilidades' y 'Autoridades' siguiendo exactamente esta estructura numerada (en el punto 1 coloca las iniciales y siglas de puesto de quien solicita el MOC proporcionadas por el usuario; si no las proporcionó, usa '[INICIALES/PUESTO SOLICITANTE]' dejando advertencia):\nResponsabilidades\n1) <INICIALES/PUESTO DEL SOLICITANTE>, establecer la declaración del cambio de proveedores\n2) LEAD-ENG/JI, verificar que el nuevo proveedor tenga la materia prima necesaria\n3) LEAD-ENG/JI, verificar que la materia prima cumpla con las especificaciones técnicas para las necesidades de la organización\n4) SPEC-PUR/AJICC, evaluar al proveedor conforme a PCO-01\n5) SPEC-PUR/AJICC, dar de alta al proveedor con el resultado de su evaluación\n6) ADM-QMS-2/ASC, actualización documental según sea necesario y reemplazo en red\nAutoridades\n1) MGR-QMS/GSC, aprobación del nuevo proveedor",
+    "aprobacion_del_cambio": "DEJAR VACÍO (cadena vacía ''). Espacio reservado exclusivamente para firma manual de aprobación posterior.",
+    "fecha_actividad": "DEJAR VACÍO (cadena vacía ''). Espacio reservado exclusivamente para registrar manualmente la fecha real de cierre de la actividad."
+  },
+  "ejemplo_dorado": {
+    "cambio_propuesto": "Changes in Critica! Suppliers / Cambios en Proveedores Críticos",
+    "proposito_del_cambio": "Incorporar y calificar un nuevo proveedor crítico de consumibles de soldadura SAW para la fabricación de recipientes a presión bajo ASME Sección VIII Div. 1 y API Spec Q1, garantizando la continuidad de suministro, la integridad metalúrgica de las juntas soldadas y el cumplimiento estricto de las especificaciones técnicas del producto final.",
+    "riesgo_potencial": "De no realizarse el cambio e incorporación del proveedor alterno, existe riesgo de desabasto de consumibles certificados, retrasos críticos en la fabricación de recipientes a presión o uso de material sin trazabilidad técnica que derive en fallas mecánicas y rechazo del producto.",
+    "efecto_integridad_sgc": "Pérdida de trazabilidad de materiales críticos, incumplimiento de los requisitos de control de proveedores de API Spec Q1 § 5.6.1 y ASME Sección VIII/IX, y generación de no conformidades en auditorías de certificación o inspecciones de cliente.",
+    "actividad_a_realizar": "1) Verificar que el material suministrado cumpla con las necesidades y especificaciones técnicas del producto\n2) Calificación del proveedor: aplicar la evaluación inicial de compras críticas según PCO-01\n3) Confirmar si algún proyecto activo tiene una lista cerrada de marcas o proveedores de consumibles permitidos\n4) Analizar tiempos de entrega (lead time), stock de seguridad y riesgo de desabasto durante la transición\n5) Actualización documental según sea necesario\n6) Reemplazar en la carpeta de la red el archivo a utilizar\n7) Aprobación del nuevo proveedor",
+    "recursos_necesarios": "Horas-hombre de Ingeniería (LEAD-ENG/JI), Compras/Calidad (SPEC-PUR/AJICC), Aseguramiento de Calidad (ADM-QMS-2/ASC) y Gerencia de Calidad (MGR-QMS/GSC); especificaciones técnicas de producto, certificados de calidad (MTR), procedimiento PCO-01, listas de proveedores aprobados por proyecto y carpeta de red controlada.",
+    "responsabilidades_autoridades": "Responsabilidades\n1) LEAD-ENG/JI, establecer la declaración del cambio de proveedores\n2) LEAD-ENG/JI, verificar que el nuevo proveedor tenga la materia prima necesaria\n3) LEAD-ENG/JI, verificar que la materia prima cumpla con las especificaciones técnicas para las necesidades de la organización\n4) SPEC-PUR/AJICC, evaluar al proveedor conforme a PCO-01\n5) SPEC-PUR/AJICC, dar de alta al proveedor con el resultado de su evaluación\n6) ADM-QMS-2/ASC, actualización documental según sea necesario y reemplazo en red\nAutoridades\n1) MGR-QMS/GSC, aprobación del nuevo proveedor"
+  }
+}

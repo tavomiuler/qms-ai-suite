@@ -1,0 +1,55 @@
+{
+  "subtipo": "PERSONAL",
+  "nombre_subtipo": "Cambios en Personal Clave o Esencial",
+  "valor_exacto_cambio_propuesto": "Changes in Key or Essential Personnel / Cambios en el Personal Clave ó Esencial",
+  "enfoque_normativo": "Tomar como base obligatoria la Descripción de Puesto (DP) del cargo afectado recuperada en el RAG para dimensionar tanto el Riesgo Potencial (concientizando sobre qué pasaría si NO se realiza el cambio/gestión) como el Efecto en la Integridad del SGC. Aplicar las 7 actividades oficiales (análisis de impacto en producción, DNC PRH-02-05, capacitación extra programa, evaluación de competencia, matriz PRH-02-11, actualización documental y comunicación interna), poniendo especial énfasis en la capacitación dentro de Recursos Necesarios y asignando las responsabilidades exactas (solicitante, MGR-PRD/GP, ADM-QMS-1/ASC y SUP-TRN/S).",
+  "entornos_rag_recomendados": ["API_ISO", "ASME"],
+  "consultas_rag_obligatorias": [
+    "PAC-30 Gestión de Cambios MOC",
+    "DP Descripción de Puesto responsabilidades competencias y autoridad del puesto afectado",
+    "PRH-02 Capacitación DNC PRH-02-05 y Matriz de Competencias PRH-02-11"
+  ],
+  "checklist_prevuelo": [
+    {
+      "id": "puesto_clave_y_dp",
+      "requisito": "Nombre exacto del puesto clave o esencial afectado para localizar su Descripción de Puesto (DP)",
+      "pregunta": "¿Cuál es el nombre exacto del puesto clave afectado (para consultar su Descripción de Puesto DP)?"
+    },
+    {
+      "id": "motivo_e_impacto_produccion",
+      "requisito": "Tipo de movimiento (relevo, ingreso, rotación o baja) y área o proceso de producción en el que opera",
+      "pregunta": "¿Qué movimiento ocurre en el puesto (relevo, ingreso, rotación o baja) y qué área o proceso de fabricación impacta?"
+    },
+    {
+      "id": "brecha_capacitacion",
+      "requisito": "Necesidades conocidas de capacitación extra programa o certificaciones requeridas (ej. PND, soldadura, inspección)",
+      "pregunta": "¿Qué temas de capacitación extra programa o certificaciones específicas requiere cubrir el personal?"
+    },
+    {
+      "id": "solicitante_iniciales",
+      "requisito": "Iniciales y puesto oficial de quien solicita el MOC (ej. MGR-PRD/GP, ADM-QMS-1/ASC, LEAD-ENG/JI) para el punto 1 de Responsabilidades",
+      "pregunta": "¿Quién solicita este MOC? Indica sus iniciales y siglas de puesto (ej. MGR-PRD/GP, ADM-QMS-1/ASC):"
+    }
+  ],
+  "campos": {
+    "cambio_propuesto": "Valor fijo obligatorio y exacto: 'Changes in Key or Essential Personnel / Cambios en el Personal Clave ó Esencial'. No escribas nada más en este campo.",
+    "fecha_cambio": "Analiza si el usuario indicó explícitamente una fecha en su solicitud; si no la indicó, utiliza obligatoriamente la fecha oficial del día en que se genera el documento. Usa estrictamente el formato DD/MM/AAAA.",
+    "proposito_del_cambio": "Describe el propósito que tiene el Cambio Propuesto. Sé lo más explícito y técnico posible, en tercera persona con tono de ingeniería, explicando la mejora, necesidad operativa o corrección normativa asociada al cambio en el personal clave o esencial.",
+    "riesgo_potencial": "Analiza la petición y el contexto del RAG consultando como base la DP (Descripción de Puesto) correspondiente al cargo afectado para identificar sus funciones críticas. Indica claramente el Riesgo Potencial (Consecuencias) con el espíritu de concientizar al lector sobre QUÉ PASARÍA SI NO SE REALIZA EL CAMBIO (ej. fallas de ejecución, descontrol de proceso, rechazo de material, errores de inspección o retrasos críticos). Sé breve, contundente y técnico.",
+    "efecto_integridad_sgc": "Indica el efecto crítico que ese Riesgo Potencial tendría en la Integridad del Sistema de Gestión de Calidad enfocándote en las responsabilidades y alcances definidos en la Descripción de Puesto (DP) para medir el impacto real (ej. pérdida de trazabilidad, incumplimiento de API Spec Q1 § 4.3.2, ISO 9001 § 7.2 o ASME Secc. VIII/IX, o no conformidad en auditoría).",
+    "actividad_a_realizar": "Redacta obligatoriamente la lista numerada de 7 actividades en este orden exacto (conservando saltos de línea):\n1) Analizar el impacto en el proceso actual de producción y definir cuándo el cambio no afecta al proceso de fabricación\n2) Aplicación de DNC PRH-02-05 (Detección de Necesidades de Capacitación)\n3) Realizar una capacitación extra programa\n4) Evaluación de la competencia del personal\n5) Actualización de matriz PRH-02-11\n6) Actualización de documentos según sea necesario\n7) Comunicación interna del cambio",
+    "recursos_necesarios": "Indica los recursos físicos, humanos o documentales concretos necesarios para ejecutar el cambio, poniendo ESPECIAL ATENCIÓN en la capacitación del personal (ej. instructor calificado, horas-hombre de capacitación extra programa, material didáctico, formato DNC PRH-02-05, matriz de competencias PRH-02-11, Descripción de Puesto DP vigente, equipo de práctica y horas-hombre de MGR-PRD/GP, ADM-QMS-1/ASC y SUP-TRN/S).",
+    "responsabilidades_autoridades": "Redacta obligatoriamente con el encabezado 'Responsabilidades' siguiendo exactamente esta estructura numerada (en el punto 1 coloca las iniciales y siglas de puesto de quien solicita el MOC proporcionadas por el usuario; si no las proporcionó, usa '[INICIALES/PUESTO SOLICITANTE]' dejando advertencia):\nResponsabilidades\n1) <INICIALES/PUESTO DEL SOLICITANTE>, establecer la declaración del cambio del personal clave\n2) MGR-PRD/GP, analizar el impacto en la producción del cambio\n3) ADM-QMS-1/ASC, detectar las necesidades del personal\n4) ADM-QMS-1/ASC, coordinar la capacitación y designar al instructor adecuado para cada capacitación\n5) SUP-TRN/S, evaluar la eficacia de la capacitación\n6) ADM-QMS-1/ASC, actualización de matriz PRH-02-11 y actualización documental según sea necesario\n7) MGR-PRD/GP, comunicación interna del cambio",
+    "aprobacion_del_cambio": "DEJAR VACÍO (cadena vacía ''). Espacio reservado exclusivamente para firma manual de aprobación posterior.",
+    "fecha_actividad": "DEJAR VACÍO (cadena vacía ''). Espacio reservado exclusivamente para registrar manualmente la fecha real de cierre de la actividad."
+  },
+  "ejemplo_dorado": {
+    "cambio_propuesto": "Changes in Key or Essential Personnel / Cambios en el Personal Clave ó Esencial",
+    "proposito_del_cambio": "Gestionar el relevo del puesto clave de Inspector de Control de Calidad en área de fabricación de recipientes a presión, asegurando la continuidad operativa, el dominio de los requisitos establecidos en la Descripción de Puesto (DP) y el cumplimiento de competencias bajo API Spec Q1 e ISO 9001.",
+    "riesgo_potencial": "Con base en las funciones críticas de la Descripción de Puesto (DP), de no gestionarse formalmente este cambio se generarían vacíos de verificación dimensional y de soldadura, provocando liberación de piezas fuera de tolerancia, retrabajos o rechazo de material en planta.",
+    "efecto_integridad_sgc": "Impacto directo sobre las funciones de control y liberación asignadas en la DP del puesto, derivando en pérdida de trazabilidad de inspecciones, incumplimiento de competencias del personal crítico bajo API Spec Q1 § 4.3.2 / ISO 9001 § 7.2 y posible no conformidad en auditoría.",
+    "actividad_a_realizar": "1) Analizar el impacto en el proceso actual de producción y definir cuándo el cambio no afecta al proceso de fabricación\n2) Aplicación de DNC PRH-02-05 (Detección de Necesidades de Capacitación)\n3) Realizar una capacitación extra programa\n4) Evaluación de la competencia del personal\n5) Actualización de matriz PRH-02-11\n6) Actualización de documentos según sea necesario\n7) Comunicación interna del cambio",
+    "recursos_necesarios": "Instructor técnico calificado, material didáctico y horas-hombre para capacitación extra programa; Descripción de Puesto (DP) vigente, formatos PRH-02-05 (DNC) y PRH-02-11 (Matriz de Competencias), evaluaciones de eficacia y horas-hombre de MGR-PRD/GP, ADM-QMS-1/ASC y SUP-TRN/S.",
+    "responsabilidades_autoridades": "Responsabilidades\n1) MGR-PRD/GP, establecer la declaración del cambio del personal clave\n2) MGR-PRD/GP, analizar el impacto en la producción del cambio\n3) ADM-QMS-1/ASC, detectar las necesidades del personal\n4) ADM-QMS-1/ASC, coordinar la capacitación y designar al instructor adecuado para cada capacitación\n5) SUP-TRN/S, evaluar la eficacia de la capacitación\n6) ADM-QMS-1/ASC, actualización de matriz PRH-02-11 y actualización documental según sea necesario\n7) MGR-PRD/GP, comunicación interna del cambio"
+  }
+}

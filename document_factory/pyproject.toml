@@ -1,0 +1,55 @@
+[project]
+name = "qms-ai-document-factory"
+version = "1.2.0"
+description = "Fábrica de Documentos Automatizada SGC y Gestor de Vigencia Documental · Apex Industrial Manufacturing"
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai>=1.0.0",
+    "pydantic>=2.7.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+    "chromadb>=1.0.0",
+    "langchain-core>=0.3.0",
+    "langchain-chroma>=0.2.0",
+    "langchain-huggingface>=0.1.0",
+    "langchain-text-splitters>=0.3.0",
+    "sentence-transformers>=3.0.0",
+    "openpyxl>=3.1.2",
+    "python-docx>=1.1.0",
+    "docxtpl>=0.18.0",
+    "pypdf>=4.2.0",
+    "streamlit>=1.40.0",
+    "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 140
+exclude = [
+    ".venv",
+    "venv",
+    "__pycache__",
+    ".git",
+    "Fabrica_Formatos",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = [
+    "E402",  # sys.path adjustments before local/sibling imports (app_fabrica.py, motor_rag.py)
+    "E501",  # long Spanish prompts, SQL/HTML strings, and legal SGC text
+]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+exclude = "(^Fabrica_Formatos/|^tests/)"
